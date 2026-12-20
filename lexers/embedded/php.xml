@@ -117,8 +117,27 @@
       </rule>
     </state>
     <state name="root">
+      <rule pattern="&lt;\?(?:php|=)?">
+        <token type="CommentPreproc"/>
+      </rule>
+      <rule pattern="\?&gt;">
+        <token type="CommentPreproc"/>
+        <push state="outside"/>
+      </rule>
       <rule>
         <include state="php"/>
+      </rule>
+    </state>
+    <state name="outside">
+      <rule pattern="&lt;\?(?:php|=)?">
+        <token type="CommentPreproc"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="[^&lt;]+">
+        <token type="Other"/>
+      </rule>
+      <rule pattern="&lt;">
+        <token type="Other"/>
       </rule>
     </state>
     <state name="php">
