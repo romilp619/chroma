@@ -1,0 +1,3 @@
+       A non-interactive, well-known run-time check (see NOTES).
+       Use -- to end options; foo(bar) and (3) are not references.
+       Pass [1m-v[22m or [1m--verbose[22m, e.g. [1mgrep -r[0m.

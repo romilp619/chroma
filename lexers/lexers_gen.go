@@ -2302,6 +2302,13 @@ var embeddedLexers = []struct {
 			"application/x-mako",
 		},
 	}},
+	{"embedded/manpage.xml", chroma.Config{
+		Name: "Manpage",
+		Aliases: []string{
+			"manpage",
+			"rendered-man",
+		},
+	}},
 	{"embedded/markdown.xml", chroma.Config{
 		Name: "markdown",
 		Aliases: []string{

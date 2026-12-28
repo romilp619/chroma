@@ -1,0 +1,34 @@
+DEMO(1)                       User Commands                      DEMO(1)
+
+[1mNAME[0m
+       demo - list demo contents
+
+[1mSYNOPSIS[0m
+       [1mdemo [22m[[4mOPTION[24m]... [[4mFILE[24m]...
+
+[1mDESCRIPTION[0m
+       List  information  about  the FILEs (the current directory by de‐
+       fault).  A non-interactive run reads [1m$HOME/.demorc [22mfirst.
+
+       [1m-a[22m, [1m--all[0m
+              do not ignore entries starting with .
+
+       [1m--block-size=[4m[22mSIZE[0m
+              scale sizes by SIZE before printing them
+
+       [1m--color[22m[=[4mWHEN[24m]
+              color the output; see [1mdircolors[22m(1)
+
+[1mENVIRONMENT[0m
+       [1mDEMO_COLORS[0m
+              used instead of ${LS_COLORS} when set
+
+[1mEXIT STATUS[0m
+       0 if OK, 2 if serious trouble.
+
+[1mSEE ALSO[0m
+       [1mls[22m(1), [1mprintf[22m(3)
+
+       Full documentation <]8;;https://www.gnu.org/software/coreutils/ls\https://www.gnu.org/software/coreutils/ls]8;;\>
+
+demo 1.0                       2026-01-01                        DEMO(1)

@@ -1,0 +1,79 @@
+<lexer>
+  <config>
+    <name>Manpage</name>
+    <alias>manpage</alias>
+    <alias>rendered-man</alias>
+  </config>
+  <rules>
+    <state name="root">
+      <rule pattern="\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)">
+        <token type="Text"/>
+      </rule>
+      <rule pattern="^([A-Za-z0-9_.:+-]+)(\()([0-9][0-9A-Za-z]*|n|l)(\))([ \t]+)(\S.*?)([ \t]+)(\1)(\()(\3)(\))([ \t]*)$">
+        <bygroups>
+          <token type="GenericHeading"/>
+          <token type="Punctuation"/>
+          <token type="LiteralNumber"/>
+          <token type="Punctuation"/>
+          <token type="TextWhitespace"/>
+          <token type="GenericSubheading"/>
+          <token type="TextWhitespace"/>
+          <token type="GenericHeading"/>
+          <token type="Punctuation"/>
+          <token type="LiteralNumber"/>
+          <token type="Punctuation"/>
+          <token type="TextWhitespace"/>
+        </bygroups>
+      </rule>
+      <rule pattern="^((?:\x1b\[[0-9;]*m)*)([A-Z][A-Z0-9 ]*[A-Z0-9])((?:\x1b\[[0-9;]*m)*)([ \t]*)$">
+        <bygroups>
+          <token type="Text"/>
+          <token type="GenericHeading"/>
+          <token type="Text"/>
+          <token type="TextWhitespace"/>
+        </bygroups>
+      </rule>
+      <rule pattern="\x1b\[[0-9;?]*[A-Za-z]">
+        <token type="Text"/>
+      </rule>
+      <rule pattern="(https?|ftp)://[^\s\x1b&lt;&gt;)\]]*[^\s\x1b&lt;&gt;)\].,;:]">
+        <token type="NameLabel"/>
+      </rule>
+      <rule pattern="([A-Za-z_][A-Za-z0-9_.:+-]*)((?:\x1b\[[0-9;]*m)*)(\()([0-9][0-9A-Za-z]*|n|l)(\))">
+        <bygroups>
+          <token type="NameFunction"/>
+          <token type="Text"/>
+          <token type="Punctuation"/>
+          <token type="LiteralNumber"/>
+          <token type="Punctuation"/>
+        </bygroups>
+      </rule>
+      <rule pattern="(?&lt;=^|[\s\[(|,]|\x1b\[[0-9;]*m)(--?[A-Za-z0-9?#][A-Za-z0-9_-]*)(=)((?:\x1b\[[0-9;]*m)*)([A-Za-z0-9_./:+-]+)">
+        <bygroups>
+          <token type="NameAttribute"/>
+          <token type="Operator"/>
+          <token type="Text"/>
+          <token type="NameVariable"/>
+        </bygroups>
+      </rule>
+      <rule pattern="(?&lt;=^|[\s\[(|,]|\x1b\[[0-9;]*m)--?[A-Za-z0-9?#][A-Za-z0-9_-]*">
+        <token type="NameAttribute"/>
+      </rule>
+      <rule pattern="\$\{?[A-Za-z_][A-Za-z0-9_]*\}?">
+        <token type="NameVariable"/>
+      </rule>
+      <rule pattern="[A-Za-z0-9_]+">
+        <token type="Text"/>
+      </rule>
+      <rule pattern="[\[\]{}()|]">
+        <token type="Punctuation"/>
+      </rule>
+      <rule pattern="\s+">
+        <token type="TextWhitespace"/>
+      </rule>
+      <rule pattern=".">
+        <token type="Text"/>
+      </rule>
+    </state>
+  </rules>
+</lexer>
